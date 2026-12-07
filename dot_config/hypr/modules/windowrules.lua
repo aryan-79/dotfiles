@@ -15,11 +15,12 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		class = "zen",
+		class = "xdg-desktop-portal-gtk",
 		initial_title = "^File Upload.*",
 	},
 	float = true,
-	size = { "(monitor_w*0.5)", "(monitor_h*0.5)" },
+	size = { "(monitor_w*0.55)", "(monitor_h*0.7)" },
+	center = true,
 })
 
 local fullscreens = { "zen", "Brave-browser", "com.mitchellh.ghostty", "libreoffice-startcenter", "Vivaldi-stable" }
