@@ -45,6 +45,15 @@ hl.window_rule({
 	size = { 713, 393 },
 })
 
+hl.window_rule({
+	match = {
+		class = "org.quickshell",
+		initial_title = "qs-bluetooth",
+	},
+	float = true,
+	size = { 800, 600 },
+})
+
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, no_anim = true })
 
 hl.layer_rule({
@@ -54,11 +63,16 @@ hl.layer_rule({
 	animation = "fade",
 })
 
-hl.window_rule({
+hl.layer_rule({
 	match = {
-		class = "org.quickshell",
-		initial_title = "qs-bluetooth",
+		namespace = "hyprpicker",
 	},
-	float = true,
-	size = { 800, 600 },
+	no_anim = true,
+})
+
+hl.layer_rule({
+	match = {
+		namespace = "selection",
+	},
+	no_anim = true,
 })
