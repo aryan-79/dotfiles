@@ -172,7 +172,9 @@ hl.bind(build_prefix(super_shift, { "D" }), function()
 	hl.dispatch(hl.dsp.exec_cmd('notify-send -a "Hyprland" "Moved to special workspace"'))
 	hl.dispatch(hl.dsp.window.move({ workspace = "special:magic" }))
 end)
+
 hl.bind(build_prefix(super_shift, { "PRINT" }), hl.dsp.exec_cmd("hyprshot -m region -o $HOME/Pictures/screenshots"))
+
 hl.bind(build_prefix(super_shift, { "DELETE" }), hl.dsp.exec_cmd("poweroff"))
 hl.bind(build_prefix(super_shift, { "ESCAPE" }), hl.dsp.exec_cmd("hyprlock"))
 
@@ -243,12 +245,41 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 10%-
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind(
+	"XF86AudioPrev",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+	{ locked = true, repeating = true }
+)
 
 hl.bind(build_prefix(super, { "mouse:272" }), hl.dsp.window.drag(), { mouse = true })
 hl.bind(build_prefix(super, { "mouse:273" }), hl.dsp.window.resize(), { mouse = true })
+hl.bind(build_prefix(super, { "mouse:274" }), hl.dsp.window.resize(), { mouse = true })
+hl.bind(
+	build_prefix(super, { "mouse_down" }),
+	layout_bind({
+		dwindle = hl.dsp.focus({ workspace = "+1" }),
+		master = hl.dsp.focus({ workspace = "+1" }),
+		scrolling = hl.dsp.layout("focus right"),
+	})
+)
+hl.bind(
+	build_prefix(super, { "mouse_up" }),
+	layout_bind({
+		dwindle = hl.dsp.focus({ workspace = "-1" }),
+		master = hl.dsp.focus({ workspace = "-1" }),
+		scrolling = hl.dsp.layout("focus left"),
+	})
+)
 
 -- qs ipc calls
 hl.bind(build_prefix(super_shift, { "P" }), hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
 hl.bind(build_prefix(super_shift, { "W" }), hl.dsp.exec_cmd("qs ipc call wallpaper-switcher toggle"))
 hl.bind(build_prefix(super_shift, { "B" }), hl.dsp.exec_cmd("qs ipc call bluetooth toggle"))
+
+-- subcommands
+local subcommand = "subcommand"
+hl.bind(build_prefix(alt, { "SPACE" }), hl.dsp.submap(subcommand))
+
+hl.define_submap(subcommand, "reset", function()
+	hl.bind("s", hl.dsp.exec_cmd('grim -g "$(slurp)" - | satty -f -'), { repeating = false })
+end)

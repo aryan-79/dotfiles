@@ -23,6 +23,16 @@ hl.window_rule({
 	center = true,
 })
 
+hl.window_rule({
+	match = {
+		class = "com.gabm.satty",
+		initial_title = "satty",
+	},
+	float = true,
+	size = { "(monitor_w*0.55)", "(monitor_h*0.7)" },
+	center = true,
+})
+
 local fullscreens = { "zen", "Brave-browser", "com.mitchellh.ghostty", "libreoffice-startcenter", "Vivaldi-stable" }
 
 for _, class in ipairs(fullscreens) do
