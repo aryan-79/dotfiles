@@ -53,9 +53,9 @@ chezmoi init --apply https://github.com/aryan-79/dotfiles.git
 # ---------------------------------------------------------------------------
 # 3. Hyprland ecosystem + desktop utilities
 # ---------------------------------------------------------------------------
-log "Installing Hyprland ecosystem"
+log "Installing Hyprland ecosystem and satty for image annotations"
 yay -S --needed --noconfirm \
-  hypridle hyprlock hyprpaper hyprshot hyprpolkitagent \
+  hypridle hyprlock hyprpaper hyprshot satty hyprpolkitagent \
   walker-bin quickshell dunst ghostty wl-clipboard
 
 # ---------------------------------------------------------------------------

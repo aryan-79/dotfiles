@@ -277,9 +277,16 @@ hl.bind(build_prefix(super_shift, { "W" }), hl.dsp.exec_cmd("qs ipc call wallpap
 hl.bind(build_prefix(super_shift, { "B" }), hl.dsp.exec_cmd("qs ipc call bluetooth toggle"))
 
 -- subcommands
-local subcommand = "subcommand"
-hl.bind(build_prefix(alt, { "SPACE" }), hl.dsp.submap(subcommand))
+local screenshot_subcommand = "screenshot"
+hl.bind(build_prefix(alt, { "SPACE" }), hl.dsp.submap(screenshot_subcommand))
 
-hl.define_submap(subcommand, "reset", function()
-	hl.bind("s", hl.dsp.exec_cmd('grim -g "$(slurp)" - | satty -f -'), { repeating = false })
+hl.define_submap(screenshot_subcommand, "reset", function()
+	hl.bind(
+		"c",
+		hl.dsp.exec_cmd([[
+        geometry=$(slurp) || exit 0
+        grim -g "$geometry" - | satty -f -
+    ]]),
+		{ repeating = false }
+	)
 end)
