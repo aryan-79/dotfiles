@@ -4,6 +4,7 @@ import QtQuick.Controls.Basic as QC
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
+import Quickshell.Services.Mpris
 import qs.services
 import qs.theme
 import qs.ui
@@ -295,6 +296,32 @@ Scope {
                 onActivated: win.currentIndex = win.tileCount - 1
             }
 
+            Shortcut {
+                sequences: ["P"]
+                enabled: media.player?.canTogglePlaying ?? false
+                onActivated: {
+                    media.player.togglePlaying();
+                    win.touch();
+                }
+            }
+
+            Shortcut {
+                sequences: ["N"]
+                enabled: media.player?.canGoNext ?? false
+                onActivated: {
+                    media.player.next();
+                    win.touch();
+                }
+            }
+
+            Shortcut {
+                sequences: ["B"]
+                enabled: media.player?.canGoPrevious ?? false
+                onActivated: {
+                    media.player.previous();
+                    win.touch();
+                }
+            }
             Rectangle {
                 id: layoutContainer
                 anchors.centerIn: parent
@@ -399,6 +426,115 @@ Scope {
                                             text: cell.model.day
                                             size: ThemedText.Size.Sm
                                             color: cell.model.today ? Theme.bg : Theme.fg
+                                        }
+                                    }
+                                }
+                            }
+
+                            Item {
+                                Layout.preferredHeight: 8
+                                visible: player !== null
+                            }
+
+                            Rectangle {
+                                id: media
+                                Layout.fillWidth: true
+                                visible: player !== null
+                                radius: 12
+                                color: Theme.bg
+                                implicitHeight: mediaRow.implicitHeight + 20
+
+                                // Prefer a playing player, else the first one
+                                readonly property var player: {
+                                    const ps = Mpris.players.values;
+                                    return ps.find(p => p.isPlaying) ?? ps[0] ?? null;
+                                }
+
+                                ColumnLayout {
+                                    id: mediaRow
+                                    anchors.fill: parent
+                                    anchors.margins: 10
+                                    spacing: 8
+
+                                    RowLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 10
+
+                                        Rectangle {
+                                            implicitWidth: 48
+                                            implicitHeight: 48
+                                            radius: 8
+                                            color: Theme.surface
+                                            clip: true
+
+                                            Image {
+                                                anchors.fill: parent
+                                                source: media.player?.trackArtUrl ?? ""
+                                                fillMode: Image.PreserveAspectCrop
+                                                visible: status === Image.Ready
+                                            }
+
+                                            ThemedText {
+                                                anchors.centerIn: parent
+                                                text: "󰎆"
+                                                font.pixelSize: 24
+                                                color: Theme.fgMuted
+                                                visible: !(media.player?.trackArtUrl)
+                                            }
+                                        }
+
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 0
+
+                                            ThemedText {
+                                                Layout.fillWidth: true
+                                                horizontalAlignment: Text.AlignLeft
+                                                text: media.player?.trackTitle || "Unknown"
+                                            }
+
+                                            ThemedText {
+                                                Layout.fillWidth: true
+                                                horizontalAlignment: Text.AlignLeft
+                                                size: ThemedText.Size.Sm
+                                                color: Theme.fgMuted
+                                                text: media.player?.trackArtist || media.player?.identity || ""
+                                            }
+                                        }
+                                    }
+
+                                    RowLayout {
+                                        Layout.alignment: Qt.AlignHCenter
+                                        spacing: 12
+
+                                        IconBtn {
+                                            glyph: "󰒮"
+                                            enabled: media.player?.canGoPrevious ?? false
+                                            opacity: enabled ? 1 : 0.4
+                                            onClicked: {
+                                                media.player.previous();
+                                                win.touch();
+                                            }
+                                        }
+
+                                        IconBtn {
+                                            glyph: media.player?.isPlaying ? "󰏤" : "󰐊"
+                                            active: media.player?.isPlaying ?? false
+                                            enabled: media.player?.canTogglePlaying ?? false
+                                            onClicked: {
+                                                media.player.togglePlaying();
+                                                win.touch();
+                                            }
+                                        }
+
+                                        IconBtn {
+                                            glyph: "󰒭"
+                                            enabled: media.player?.canGoNext ?? false
+                                            opacity: enabled ? 1 : 0.4
+                                            onClicked: {
+                                                media.player.next();
+                                                win.touch();
+                                            }
                                         }
                                     }
                                 }
