@@ -9,6 +9,7 @@ Singleton {
     property bool barShown: true
     property bool powermenuShown: false
     property bool wallpaperSwitcherShown: false
+    property bool controlCenterShown: false
 
     function showBar(){
         barShown = true
@@ -32,5 +33,13 @@ Singleton {
 
     function hideWallpaperSwitcher(){
         wallpaperSwitcherShown = false
+    }
+
+    function hideControlCenter(){
+        controlCenterShown = false
+    }
+
+    function showControlCenter(){
+        controlCenterShown = true
     }
 }

@@ -277,10 +277,10 @@ hl.bind(build_prefix(super_shift, { "W" }), hl.dsp.exec_cmd("qs ipc call wallpap
 hl.bind(build_prefix(super_shift, { "B" }), hl.dsp.exec_cmd("qs ipc call bluetooth toggle"))
 
 -- subcommands
-local screenshot_subcommand = "screenshot"
-hl.bind(build_prefix(alt, { "SPACE" }), hl.dsp.submap(screenshot_subcommand))
+local subcommand = "subcommand"
+hl.bind(build_prefix(alt, { "SPACE" }), hl.dsp.submap(subcommand))
 
-hl.define_submap(screenshot_subcommand, "reset", function()
+hl.define_submap(subcommand, "reset", function()
 	hl.bind(
 		"c",
 		hl.dsp.exec_cmd([[
@@ -289,4 +289,9 @@ hl.define_submap(screenshot_subcommand, "reset", function()
     ]]),
 		{ repeating = false }
 	)
+
+	hl.bind("SPACE", hl.dsp.exec_cmd("qs ipc call controlcenter toggle"), { repeating = false })
+	hl.bind("P", hl.dsp.exec_cmd("qs ipc call powermenu toggle"), { repeating = false })
+	hl.bind("W", hl.dsp.exec_cmd("qs ipc call wallpaper-switcher toggle"), { repeating = false })
+	hl.bind("B", hl.dsp.exec_cmd("qs ipc call bluetooth toggle"), { repeating = false })
 end)

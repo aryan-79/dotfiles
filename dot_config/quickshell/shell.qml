@@ -5,8 +5,9 @@ import qs.osd
 ShellRoot {
     Bar {}
 
-    Powermenu{}
+    Powermenu {}
     WallpaperSwitcher {}
+    ControlCenter {}
 
-    BtMenu{}
+    BtMenu {}
 }
